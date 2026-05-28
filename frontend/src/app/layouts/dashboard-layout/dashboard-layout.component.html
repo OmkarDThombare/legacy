@@ -1,0 +1,72 @@
+<div class="flex h-screen overflow-hidden bg-slate-50 dark:bg-dark-950 transition-colors duration-300">
+  
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Content Container -->
+  <div class="flex flex-col flex-1 min-w-0 overflow-hidden relative">
+    
+    <!-- Top Navbar -->
+    <app-navbar></app-navbar>
+
+    <!-- Main Content Route Area -->
+    <main class="flex-1 overflow-y-auto px-4 py-6 md:p-8 pb-24 md:pb-8">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Mobile Bottom Navigation (Hidden on medium/desktop screens) -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/80 dark:bg-dark-900/80 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 z-50 flex items-center justify-around px-4">
+      <a 
+        routerLink="/dashboard" 
+        routerLinkActive="text-primary-600 dark:text-primary-400 font-semibold"
+        class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-xs py-1"
+      >
+        <i class="fa-solid fa-chart-pie text-lg mb-1"></i>
+        <span>Dashboard</span>
+      </a>
+      
+      <!-- Middle contextual link based on role -->
+      <a 
+        [routerLink]="mobileRoleLink().route" 
+        routerLinkActive="text-primary-600 dark:text-primary-400 font-semibold"
+        class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-xs py-1"
+      >
+        <i class="fa-solid {{ mobileRoleLink().icon }} text-lg mb-1"></i>
+        <span>{{ mobileRoleLink().label }}</span>
+      </a>
+
+      <!-- For Users, show Nominees too, else show Audits for Admins -->
+      <ng-container *ngIf="authService.currentUserRole() === 'ROLE_USER'">
+        <a 
+          routerLink="/nominees" 
+          routerLinkActive="text-primary-600 dark:text-primary-400 font-semibold"
+          class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-xs py-1"
+        >
+          <i class="fa-solid fa-users-between-lines text-lg mb-1"></i>
+          <span>Nominees</span>
+        </a>
+      </ng-container>
+
+      <ng-container *ngIf="authService.currentUserRole() === 'ROLE_ADMIN'">
+        <a 
+          routerLink="/admin/users" 
+          routerLinkActive="text-primary-600 dark:text-primary-400 font-semibold"
+          class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-xs py-1"
+        >
+          <i class="fa-solid fa-users text-lg mb-1"></i>
+          <span>Users</span>
+        </a>
+      </ng-container>
+
+      <a 
+        routerLink="/notifications" 
+        routerLinkActive="text-primary-600 dark:text-primary-400 font-semibold"
+        class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-xs py-1"
+      >
+        <i class="fa-solid fa-bell text-lg mb-1"></i>
+        <span>Alerts</span>
+      </a>
+    </div>
+
+  </div>
+</div>

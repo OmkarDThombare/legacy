@@ -1,0 +1,104 @@
+<div class="space-y-6 font-sans animate-fade-in text-slate-800 dark:text-slate-100 max-w-4xl mx-auto">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-extrabold font-display tracking-tight dark:text-white flex items-center gap-3">
+        <span>Notification Center</span>
+        <span 
+          *ngIf="notificationService.unreadCount() > 0"
+          class="px-3 py-1 rounded-full bg-primary-600/20 border border-primary-500/30 text-primary-500 dark:text-primary-400 text-xs font-bold shadow-sm select-none"
+        >
+          {{ notificationService.unreadCount() }} unread
+        </span>
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Review activity notifications, heartbeat status logs, and succession requests.</p>
+    </div>
+    
+    <button 
+      [disabled]="notificationService.unreadCount() === 0"
+      (click)="markAllAsRead()" 
+      class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow border border-slate-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+    >
+      <i class="fa-solid fa-check-double"></i>
+      <span>Mark all as read</span>
+    </button>
+  </div>
+
+  <!-- Notification List -->
+  <div class="space-y-4">
+    <div 
+      *ngFor="let note of notificationService.notifications()" 
+      class="glass-card flex gap-4 transition-all duration-300 relative border-l-4 overflow-hidden animate-fade-in"
+      [ngClass]="{
+        'bg-white/60 dark:bg-dark-900/40 border-slate-200 dark:border-slate-800/80 border-l-transparent': note.isRead,
+        'bg-primary-500/5 dark:bg-primary-500/10 border-primary-500/20 dark:border-primary-500/35 border-l-primary-500 shadow-md': !note.isRead
+      }"
+    >
+      <!-- Event Icon Badge -->
+      <div 
+        class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shadow-inner shrink-0 select-none"
+        [ngClass]="{
+          'bg-emerald-500/10 text-emerald-500': note.eventType === 'HEARTBEAT' || note.eventType === 'SUCCESSION_SUCCESS',
+          'bg-amber-500/10 text-amber-500': note.eventType === 'NOMINEE_REQUEST' || note.eventType === 'CLAIM_INITIATED',
+          'bg-blue-500/10 text-blue-500': note.eventType === 'SYSTEM' || note.eventType === 'PROFILE_UPDATE'
+        }"
+      >
+        <i 
+          class="fa-solid"
+          [ngClass]="{
+            'fa-heart-circle-check': note.eventType === 'HEARTBEAT',
+            'fa-file-shield': note.eventType === 'NOMINEE_REQUEST' || note.eventType === 'CLAIM_INITIATED',
+            'fa-circle-info': note.eventType === 'SYSTEM',
+            'fa-check-double': note.eventType === 'SUCCESSION_SUCCESS',
+            'fa-user-gear': note.eventType === 'PROFILE_UPDATE'
+          }"
+        ></i>
+      </div>
+
+      <!-- Text details -->
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <span 
+            class="font-bold text-slate-800 dark:text-slate-200 text-sm leading-snug truncate"
+            [ngClass]="{'font-extrabold': !note.isRead}"
+          >
+            {{ note.title }}
+          </span>
+          <span class="text-[10px] text-slate-400 font-medium whitespace-nowrap leading-none mt-1 sm:mt-0">
+            {{ note.timestamp | date:'medium' }}
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed whitespace-pre-wrap">{{ note.message }}</p>
+      </div>
+
+      <!-- Action: Mark read -->
+      <div class="flex items-center shrink-0">
+        <button 
+          *ngIf="!note.isRead"
+          (click)="markAsRead(note.id)"
+          class="w-8 h-8 rounded-lg bg-primary-600/10 hover:bg-primary-600 hover:text-white border border-primary-500/20 text-primary-500 flex items-center justify-center transition-all"
+          title="Mark as read"
+        >
+          <i class="fa-solid fa-check text-xs"></i>
+        </button>
+        <span 
+          *ngIf="note.isRead"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 dark:text-slate-700"
+          title="Read alert"
+        >
+          <i class="fa-solid fa-circle-check text-xs"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div 
+      *ngIf="notificationService.notifications().length === 0" 
+      class="text-center py-16 bg-white/30 dark:bg-dark-900/10 border border-slate-200/50 dark:border-slate-800/50 rounded-3xl backdrop-blur-xs"
+    >
+      <i class="fa-solid fa-folder-open text-5xl text-slate-300 dark:text-slate-700 mb-4 block"></i>
+      <h4 class="text-lg font-bold text-slate-700 dark:text-slate-300">Clean Slate</h4>
+      <p class="text-sm text-slate-400 mt-1.5 max-w-sm mx-auto">There are no notifications in your inbox at this time. We will let you know when system events trigger.</p>
+    </div>
+  </div>
+</div>

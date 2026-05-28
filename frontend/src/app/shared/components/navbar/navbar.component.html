@@ -1,0 +1,64 @@
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-dark-900/70 backdrop-blur-md sticky top-0 z-40 px-4 md:px-6 flex items-center justify-between text-slate-800 dark:text-slate-100">
+  <!-- Brand logo (Visible on mobile when sidebar is collapsed) -->
+  <div class="flex items-center gap-2">
+    <div class="md:hidden flex items-center justify-center w-8 h-8 rounded-lg bg-primary-600/20 border border-primary-500/30 text-primary-500 text-lg">
+      <i class="fa-solid fa-vault"></i>
+    </div>
+    <span class="md:hidden text-lg font-bold font-display tracking-tight text-slate-900 dark:text-white">Digital Legacy</span>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex items-center gap-4 ml-auto">
+    <!-- Theme Toggle -->
+    <button 
+      (click)="themeService.toggleTheme()" 
+      class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+      title="Toggle Theme"
+    >
+      <i class="fa-solid" [ngClass]="themeService.darkMode() ? 'fa-sun text-amber-400' : 'fa-moon'"></i>
+    </button>
+
+    <!-- Notification Bell -->
+    <a 
+      routerLink="/notifications"
+      class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative"
+      title="Notifications"
+    >
+      <i class="fa-solid fa-bell text-lg"></i>
+      <span 
+        *ngIf="notificationService.unreadCount() > 0"
+        class="absolute top-1.5 right-1.5 min-w-4 h-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center px-1 shadow"
+      >
+        {{ notificationService.unreadCount() }}
+      </span>
+    </a>
+
+    <!-- Divider -->
+    <div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+
+    <!-- User Profile Dropdown / Initial Avatar -->
+    <div class="flex items-center gap-3">
+      <!-- Initials Avatar -->
+      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-600 to-indigo-600 text-white font-bold flex items-center justify-center shadow-inner tracking-wider select-none text-sm">
+        {{ getInitials(authService.currentUserSignal()?.fullName || '') }}
+      </div>
+      
+      <!-- Name and Role (Hidden on Small screens) -->
+      <div class="hidden sm:flex flex-col text-left">
+        <span class="text-sm font-semibold leading-none">{{ authService.currentUserSignal()?.fullName }}</span>
+        <span class="text-[11px] font-medium text-slate-400 mt-1 leading-none">
+          {{ getRoleLabel(authService.currentUserRole()) }}
+        </span>
+      </div>
+
+      <!-- Logout Button -->
+      <button 
+        (click)="authService.logout()" 
+        class="w-10 h-10 rounded-lg flex items-center justify-center text-red-500 hover:text-red-600 hover:bg-red-50/50 dark:hover:bg-red-950/20 transition-colors"
+        title="Sign Out"
+      >
+        <i class="fa-solid fa-sign-out-alt text-lg"></i>
+      </button>
+    </div>
+  </div>
+</header>

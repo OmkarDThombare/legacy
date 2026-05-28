@@ -1,0 +1,65 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import 'ngx-toastr/toastr';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-dark-950 dark:text-slate-100 font-sans antialiased;
+    margin: 0;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/70 dark:bg-dark-900/75 backdrop-blur-md border border-white/20 dark:border-slate-800/80 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-white/60 dark:bg-dark-900/60 backdrop-blur-sm border border-slate-200/50 dark:border-slate-800/50 shadow-lg rounded-xl p-6 transition-all duration-300 hover:shadow-xl;
+}
+
+.glass-input {
+  @apply w-full bg-white/50 dark:bg-dark-900/50 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+}
+
+/* Material design core style overrides for Tailwind compatibility */
+.mat-mdc-dialog-container {
+  @apply rounded-2xl overflow-hidden glass-panel !important;
+}
+
+.mat-mdc-dialog-surface {
+  @apply bg-transparent shadow-none !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s infinite ease-in-out;
+}
+
